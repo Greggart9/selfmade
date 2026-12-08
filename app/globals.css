@@ -1,26 +1,88 @@
 @import "tailwindcss";
 
+@theme {
+  --color-brand-primary: var(--color-brand-primary);
+  --color-brand-secondary: var(--color-brand-secondary);
+  --color-brand-dark: var(--color-brand-dark);
+  --color-brand-accent-light: var(--color-brand-accent-light);
+  --color-brand-background: var(--color-background);
+  --color-brand-surface: var(--color-surface);
+  --color-brand-surface-light: var(--color-surface-light);
+  --color-brand-text-primary: var(--color-text-primary);
+  --color-brand-text-secondary: var(--color-text-secondary);
+  --color-brand-text-light: var(--color-text-light);
+  --color-brand-border: var(--color-border);
+  --color-brand-border-subtle: var(--color-border-subtle);
+  --color-hero-watermark: var(--color-hero-watermark);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  /* SELFMADE CENTRAL BRAND COLOUR SYSTEM
+     Edit these variables to update the brand palette across the entire site. */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* 1. Primary Brand Accent Colours */
+  --color-brand-primary: #C0392B;     /* Signature Red: Primary buttons, badges, key accents */
+  --color-brand-secondary: #94241C;   /* Deep Crimson: Hover states, active filters, emphasis */
+  --color-brand-dark: #5A110D;        /* Oxblood: Dark sections, modals, rich deep tones */
+  --color-brand-accent-light: #FCA5A5;/* Soft Rose Blush: Subtle highlight text on dark backgrounds */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* 2. Canvas & Surfaces */
+  --color-background: #ffffff;        /* Main background */
+  --color-surface: #f7f7f8;           /* Cards, containers, panels */
+  --color-surface-light: #f1f1f3;     /* Nested card trays, image backdrops, pill tags */
+
+  /* 3. Typography */
+  --color-text-primary: #121214;      /* Headings, primary text, dark UI */
+  --color-text-secondary: #6e6e73;    /* Descriptions, subtitles, metadata, dates */
+  --color-text-light: #ffffff;        /* Pure white text on dark/colored buttons */
+
+  /* 4. Borders & Dividers */
+  --color-border: #e5e5e7;            /* Card borders, inputs, dividers */
+  --color-border-subtle: rgba(0, 0, 0, 0.08); /* Section dividers, faint borders */
+
+  /* 5. Hero Specific Watermark & Gradients */
+  --color-hero-watermark: #f5eeee;    /* Large background SELFMADE watermark */
+  --gradient-brand: radial-gradient(
+    ellipse at 50% 40%,
+    var(--color-brand-primary) 0%,
+    var(--color-brand-secondary) 50%,
+    var(--color-brand-dark) 100%
+  );
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+}
+
+.font-anton {
+  font-family: 'Anton', Impact, sans-serif;
+}
+
+.font-host {
+  font-family: 'Host Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-condensed {
+  font-family: 'Anton', 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
+}
+
+.font-script {
+  font-family: 'Caveat', 'Brush Script MT', cursive;
+}
+
+@keyframes ticker {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-ticker {
+  animation: ticker 30s linear infinite;
+  will-change: transform;
 }

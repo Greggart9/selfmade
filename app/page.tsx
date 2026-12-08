@@ -1,27 +1,30 @@
+"use client";
+
 import React from "react";
-import { HeroSection } from "@/components/storefront/home/HeroSection";
-import { FeaturedDrops } from "@/components/storefront/home/FeaturedDrops";
-import { ManifestoSection } from "@/components/storefront/home/ManifestoSection";
-import { ServicesBanner } from "@/components/storefront/home/ServicesBanner";
-import { VipClubSection } from "@/components/storefront/home/VipClubSection";
+import { HeroSection } from "@/components/section/HeroSection";
+import { LatestProductsSection } from "@/components/section/LatestProductsSection";
+import { ServicesSection } from "@/components/section/ServicesSection";
+import { BrandMarqueeSection } from "@/components/section/BrandMarqueeSection";
+import { BlogSection } from "@/components/section/BlogSection";
+import { ReferralSection } from "@/components/section/ReferralSection";
+import { FAQSection } from "@/components/section/FAQSection";
+import { AboutSection } from "@/components/section/AboutSection";
+import { ImpactSection } from "@/components/section/ImpactSection";
 
-export default function HomePage() {
+export function HomePage() {
   return (
-    <main className="flex min-h-screen flex-col bg-white">
-      {/* 1. Hero Section (Scarcity hook, headline, primary CTAs) */}
+    <div className="flex flex-col min-h-screen bg-white text-neutral-900">
       <HeroSection />
-
-      {/* 2. Featured Drops Showcase (3-4 Limited 101 Pieces) */}
-      <FeaturedDrops />
-
-      {/* 3. The 101 Standard & Scarcity Manifesto */}
-      <ManifestoSection />
-
-      {/* 4. Creative Strategy & 1:1 Consulting Preview */}
-      <ServicesBanner />
-
-      {/* 5. VIP Drop Alerts & Selfmade Stars Loyalty Capture */}
-      <VipClubSection />
-    </main>
+      <LatestProductsSection />
+      <ServicesSection />
+      <AboutSection />
+      <ImpactSection />
+      <BlogSection />
+      <BrandMarqueeSection />
+      <ReferralSection />
+      <FAQSection />
+    </div>
   );
 }
+
+export default HomePage;

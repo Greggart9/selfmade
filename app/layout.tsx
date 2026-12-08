@@ -1,20 +1,11 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
-import { Header } from "@/components/storefront/Header";
-import { Footer } from "@/components/storefront/Footer";
-import { CartDrawer } from "@/components/storefront/CartDrawer";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import { WishlistProvider } from "@/context/WishlistContext";
+import { ColorwayProvider } from "@/context/ColorwayContext";
+import { Navbar } from "@/components/ui/Navbar";
+import { Footer } from "@/components/ui/Footer";
+import { CartDrawer } from "@/components/ui/CartDrawer";
 
 export const metadata: Metadata = {
   title: "SELFMADE | 101 Limited Streetwear & Cultural Drops",
@@ -36,17 +27,26 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col bg-white text-black font-sans">
-        <CartProvider>
-          <Header />
-          <CartDrawer />
-          <div className="flex-1">{children}</div>
-          <Footer />
-        </CartProvider>
+    <html lang="en" className="h-full antialiased">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Anton&family=Host+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="min-h-full flex flex-col bg-[var(--color-background)] text-[var(--color-text-primary)] font-sans selection:bg-[var(--color-brand-primary)] selection:text-[var(--color-text-light)]">
+        <ColorwayProvider>
+          <CartProvider>
+            <WishlistProvider>
+              <Navbar />
+              <CartDrawer />
+              <main className="flex-1">{children}</main>
+              <Footer />
+            </WishlistProvider>
+          </CartProvider>
+        </ColorwayProvider>
       </body>
     </html>
   );

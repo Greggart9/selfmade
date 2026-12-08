@@ -5,7 +5,7 @@ import { FEATURED_PRODUCTS } from "@/lib/data/products";
 import { Product } from "@/types/product";
 import { Plus, Trash2, Package, ShoppingCart, Calendar, ShieldCheck, Search, Eye } from "lucide-react";
 
-export default function AdminDashboardPage() {
+export function AdminDashboardPage() {
   const [products, setProducts] = useState<Product[]>(FEATURED_PRODUCTS);
   const [activeTab, setActiveTab] = useState<"products" | "orders" | "bookings">("products");
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
@@ -419,3 +419,5 @@ export default function AdminDashboardPage() {
     </div>
   );
 }
+
+export default AdminDashboardPage;
